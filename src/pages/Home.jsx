@@ -13,6 +13,7 @@ const Home = () => {
             <button type="button" className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium">
             Search
             </button>
+            
       </form>
 
       </main>
