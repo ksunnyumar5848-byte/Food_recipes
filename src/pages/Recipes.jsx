@@ -6,20 +6,46 @@ import { Link } from "react-router-dom"
 const Recipes = () => {
    
   const [recipe, setrecipe] = useState({})  
+  const [loading,setLoading]=useState(true)
+  const [Error,SetError]=useState("")
   const {id}=useParams()
 
   async function RecipesFatch() {
      try{
         const {data}=await axios.get(`https://dummyjson.com/recipes/${id}`)
         console.log(data)
-        setrecipe(data)
+         setrecipe(data)
      }catch(error){
         console.log(`Here is my Problem.....${error}`)
+        SetError("Could not the load recipes details . Please try agian ...")
      }
+     setLoading(false)
   }
   useEffect(()=>{
    RecipesFatch();
   }, [])
+
+  if(loading){
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+      <div className="relative w-24 h-24">
+        <div className="absolute inset-0 rounded-full border-4 border-border border-t-accent animate-spin" />
+        <span className="absolute inset-0 flex items-center justify-center text-4xl">
+          🍳
+        </span>
+      </div>
+
+      <h2 className="font-serif font-bold text-xl text-text">Food Recipes</h2>
+      <p className="text-muted animate-pulse">Recipe loading here ...</p>
+    </div>
+  )
+}
+
+if(Error){
+  return
+}
+  
   return (
     <>
    <main className="max-w-6xl mx-auto px-4 py-8">
