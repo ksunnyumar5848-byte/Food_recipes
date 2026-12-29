@@ -13,6 +13,16 @@
 
 A React app to browse, search and explore delicious recipes, powered by the [DummyJSON Recipes API](https://dummyjson.com/docs/recipes). 🍕🥗🍜
 
+## 🌐 Live Demo
+
+🔗 **https://food-recipes-pi-pied.vercel.app/**
+
+| 👤 You are | 👉 What to do |
+|---|---|
+| 🍽️ Food lover | [Open the app](https://food-recipes-pi-pied.vercel.app/) and search your favourite dish |
+| 💼 Recruiter | [View the live project](https://food-recipes-pi-pied.vercel.app/) to see it working |
+| 👨‍💻 Developer | [Try the demo](https://food-recipes-pi-pied.vercel.app/), then fork the repo and follow Getting Started |
+
 ## 📑 Contents
 
 - [Features](#-features)
@@ -22,13 +32,14 @@ A React app to browse, search and explore delicious recipes, powered by the [Dum
 
 ## ✨ Features
 
-- 📡 **Fetch recipes** from the API using Axios
-- 🃏 **Recipe cards** to show each dish
-- ➕ **Load More** button to see more recipes
-- 📖 **Recipe details**: click any food to see extra information
-- 🔍 **Search** for a particular food
-- ⏳ **Loading screen** while recipes are fetched
-- 🚫 **Not Found page** for wrong URLs
+- 🃏 **Recipe cards** with image, name, rating and cooking time
+- ➕ **Load More** button, 6 recipes at a time
+- 🔍 **Search** recipes by name
+- 📖 **Details page** with ingredients, instructions, cuisine, difficulty and calories
+- 😕 **Not Found** message for empty search results
+- 🚫 **404 page** for wrong URLs
+- ⏳ **Loading and error states**
+- 📱 **Responsive design** for mobile and desktop
 
 ## 🔄 How It Works
 
