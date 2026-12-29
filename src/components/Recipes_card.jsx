@@ -1,10 +1,9 @@
 
 import { Link } from "react-router-dom"
-const Recipes_card = (recipes) => {
+const Recipes_card = ({recipes}) => {
 
 const {
     id,
-    image,
     name,
     cuisine,
     difficulty,
@@ -16,11 +15,11 @@ const {
 const totalTime=prepTimeMinutes+cookTimeMinutes
   return (
    <>
-   <Link to={`recipes/:${id}`}
+   <Link to={`recipes/${id}`}
     className="bg-card border border-border rounded-md hover:border-accent overflow-hidden flex flex-col"
    >
       <img
-        src={image}
+        src={recipes.image}
         alt={name}
         className="h-48 w-full object-cover"
       />
