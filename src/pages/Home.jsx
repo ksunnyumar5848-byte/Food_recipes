@@ -6,6 +6,7 @@ const Home = () => {
    
     const [Recipes, setRecipes] = useState([])
     const [total,setTotal]=useState(0)
+    const [loading,setLoading]=useState(true)
 
     async function fatchRecipes(skipCount=0) {
         try{
@@ -17,10 +18,27 @@ const Home = () => {
         }catch(err){
             console.log(`this is my error bro---> ${err}`)
         }
+        setLoading(false)
     }
     useEffect(()=>{
     fatchRecipes(0)
     },[])
+
+    if(loading){
+
+  return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+      <div className="relative w-24 h-24">
+        <div className="absolute inset-0 rounded-full border-4 border-border border-t-accent animate-spin" />
+        <span className="absolute inset-0 flex items-center justify-center text-4xl">
+          🍳
+        </span>
+      </div>
+
+      <h2 className="font-serif font-bold text-xl text-text">Food Recipes</h2>
+      <p className="text-muted animate-pulse">Recipe loading here ...</p>
+    </div>
+  )}
 
   return (
   <>
