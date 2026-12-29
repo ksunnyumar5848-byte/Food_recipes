@@ -8,7 +8,7 @@ const Notfound = () => {
         <a
             href="#"
             className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 inline-block font-medium"
-        >
+         >
             Back to Home
         </a>
     </main>
