@@ -7,13 +7,21 @@ const Home = () => {
     const [Recipes, setRecipes] = useState([])
     const [total,setTotal]=useState(0)
     const [loading,setLoading]=useState(true)
+    const [searchQueary,SetSearchQueary]=useState("")
 
-    async function fatchRecipes(skipCount=0) {
+    async function fatchRecipes(skipCount, query) {
         try{
-           
-        const {data}=await  axios.get(`https://dummyjson.com/recipes?limit=6&skip=${skipCount}`)
+        let url = `https://dummyjson.com/recipes?limit=6&skip=${skipCount}`
+
+        if(query){
+          url = `https://dummyjson.com/recipes/search?limit=6&skip=${skipCount}&q=${encodeURIComponent(query)}`
+    
+        }
+
+        const {data}=await  axios.get(url)
         console.log(data)
-         setRecipes((pre)=> [...pre, ...data.recipes])
+         setRecipes((pre)=> 
+          skipCount===0 ? data.recipes : [...pre, ...data.recipes])
          setTotal(data.total)
         }catch(err){
             console.log(`this is my error bro---> ${err}`)
@@ -24,6 +32,16 @@ const Home = () => {
     fatchRecipes(0)
     },[])
 
+
+  function HandleSearch(e){
+      e.preventDefault()
+
+      const form = new FormData(e.target)
+      const query = form.get("query").trim()
+
+      SetSearchQueary(query)
+      fatchRecipes(0, query)
+}  
     if(loading){
 
   return (
@@ -44,32 +62,37 @@ const Home = () => {
   <>
       <main className="max-w-6xl mx-auto px-4 py-8">
    
-      <form className="flex gap-2 max-w-md mx-auto mb-8">
+      <form onSubmit={HandleSearch} className="flex gap-2 max-w-md mx-auto mb-8">
             <input
             type="text"
             placeholder="Search recipes..."
             className="flex-1 border border-border rounded px-3 py-2 bg-card text-text outline-none focus:border-accent"
+            name="query"
             />
-            <button type="button" className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium">
+            <button type="submit" className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium">
             Search
             </button>
 
       </form>
 
-     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Recipes.map((recipe)=>(
-             <Recipes_card key={recipe.id}
-              recipes={recipe}
-             />
-              
-          ))}
-     </div>
+  {Recipes.length === 0 ? (
+  <h2 className="text-center font-serif font-bold text-2xl text-text py-12">
+    Not Found 😕
+  </h2>
+) : (
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {Recipes.map((recipe) => (
+      <Recipes_card key={recipe.id} recipes={recipe} />
+    ))}
+  </div>
+)}
+
 
       { 
         Recipes.length<total &&   <div className="text-center mt-8">
         <button
           type="button"
-          onClick={()=>fatchRecipes(Recipes.length)}
+          onClick={()=>fatchRecipes(Recipes.length,searchQueary)}
           className="bg-accent hover:bg-accent-hover text-white rounded px-6 py-2 font-medium"
         >
           Load More
