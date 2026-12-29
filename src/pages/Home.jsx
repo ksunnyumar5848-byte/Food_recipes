@@ -1,9 +1,10 @@
 import axios from "axios"
 import { useEffect } from "react"
 import { useState } from "react"
+import { useRef } from "react"
 import Recipes_card from "../components/Recipes_card"
 const Home = () => {
-   
+    const formRef = useRef(null)
     const [Recipes, setRecipes] = useState([])
     const [total,setTotal]=useState(0)
     const [loading,setLoading]=useState(true)
@@ -41,7 +42,13 @@ const Home = () => {
 
       SetSearchQueary(query)
       fatchRecipes(0, query)
-}  
+}
+
+function goHome() {
+  formRef.current.reset()   // search box khaali
+  SetSearchQueary("")
+  fatchRecipes(0)           // saari recipes wapas
+}
     if(loading){
 
   return (
@@ -62,18 +69,27 @@ const Home = () => {
   <>
       <main className="max-w-6xl mx-auto px-4 py-8">
    
-      <form onSubmit={HandleSearch} className="flex gap-2 max-w-md mx-auto mb-8">
-            <input
-            type="text"
-            placeholder="Search recipes..."
-            className="flex-1 border border-border rounded px-3 py-2 bg-card text-text outline-none focus:border-accent"
-            name="query"
-            />
-            <button type="submit" className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium">
-            Search
-            </button>
+      <form ref={formRef} onSubmit={HandleSearch} className="flex gap-2 max-w-md mx-auto mb-8">
+              <input
+                type="text"
+                name="query"
+                placeholder="Search recipes..."
+                className="flex-1 border border-border rounded px-3 py-2 bg-card text-text outline-none focus:border-accent"
+              />
+              <button type="submit" className="bg-accent hover:bg-accent-hover text-white rounded px-4 py-2 font-medium">
+                Search
+              </button>
+            </form>
 
-      </form>
+          {searchQueary && (
+              <button
+                type="button"
+                onClick={goHome}
+                className="mb-6 text-accent font-medium hover:underline"
+              >
+                ← Back to Home
+              </button>  
+)}
 
   {Recipes.length === 0 ? (
   <h2 className="text-center font-serif font-bold text-2xl text-text py-12">
